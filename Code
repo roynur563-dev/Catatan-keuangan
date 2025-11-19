@@ -1,0 +1,46 @@
+saldo = 0
+riwayat = []
+
+while True:
+    print("\n=== MENU KEUANGAN ===")
+    print("1. Tambah pemasukan")
+    print("2. Tambah pengeluaran")
+    print("3. Lihat saldo")
+    print("4. Lihat riwayat")
+    print("5. Keluar")
+
+    pilihan = input("Pilih menu: ")
+
+    if pilihan == "1":
+        jumlah = float(input("Masukkan jumlah pemasukan: "))
+        catatan = input("Catatan pemasukan (opsional): ")
+
+        saldo += jumlah
+        riwayat.append(f"Pemasukan : +{jumlah} | {catatan}")
+        print("Pemasukan ditambahkan.")
+
+    elif pilihan == "2":
+        jumlah = float(input("Masukkan jumlah pengeluaran: "))
+        catatan = input("Catatan pengeluaran (opsional): ")
+
+        saldo -= jumlah
+        riwayat.append(f"Pengeluaran : -{jumlah} | {catatan}")
+        print("Pengeluaran dicatat.")
+
+    elif pilihan == "3":
+        print(f"Saldo saat ini: {saldo}")
+
+    elif pilihan == "4":
+        print("\n=== Riwayat Transaksi ===")
+        if not riwayat:
+            print("Belum ada transaksi.")
+        else:
+            for r in riwayat:
+                print(r)
+
+    elif pilihan == "5":
+        print("Keluar dari program.")
+        break
+
+    else:
+        print("Pilihan tidak valid!")
